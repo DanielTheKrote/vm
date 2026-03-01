@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
 #include "stack.h"
 
 stack_t* create_new_stack()
@@ -21,9 +20,26 @@ stack_t* create_new_stack()
     return stack;
 }
 
-int s_push(stack_t* stack, int instruction)
+void s_push(stack_t* stack, int instruction)
 {
-    stack->sp += 1;
+    if ((++stack->sp) > 100)
+    {
+        fprintf(stderr, "stack pointer is bigger than MAX_STACK_CAPACITY, sp: %ld", stack->sp);
+        exit(EXIT_FAILURE);
+    }
     stack->stack[stack->sp] = instruction;
-    return 0;
+}
+
+int s_pop(stack_t* stack)
+{
+    int value = stack->stack[stack->sp];
+
+    if (--(stack->sp) < -1)
+    {
+        fprintf(stderr, "stack pointer less than -1");
+        exit(EXIT_FAILURE);
+    }
+
+    stack->stack[(stack->sp)--] = 0;
+    return value;
 }
