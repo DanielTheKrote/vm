@@ -20,26 +20,24 @@ stack_t* create_new_stack()
     return stack;
 }
 
-void s_push(stack_t* stack, int instruction)
+void s_push(stack_t* stack, short instruction)
 {
-    if ((++stack->sp) > 100)
+    if ((++stack->sp) > MAX_STACK_CAPACITY)
     {
-        fprintf(stderr, "stack pointer is bigger than MAX_STACK_CAPACITY, sp: %ld", stack->sp);
+        fprintf(stderr, "stack pointer is bigger than MAX_STACK_CAPACITY, sp: %d", stack->sp);
         exit(EXIT_FAILURE);
     }
     stack->stack[stack->sp] = instruction;
 }
 
-int s_pop(stack_t* stack)
+short s_pop(stack_t* stack)
 {
     int value = stack->stack[stack->sp];
-
-    if (--(stack->sp) < -1)
+    if (stack->sp - 1 < -1)
     {
-        fprintf(stderr, "stack pointer less than -1");
+        fprintf(stderr, "stack pointer less than -1, sp: %d", stack->sp);
         exit(EXIT_FAILURE);
     }
-
     stack->stack[(stack->sp)--] = 0;
     return value;
 }
