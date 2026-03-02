@@ -1,31 +1,50 @@
 #include <stdio.h>
-
 #include "stack.h"
 #include "instructions.h"
 
-
-int main(int argc, char** argv)
+int main(int argc, char** argv) 
 {
     stack_t* stack = create_new_stack();
 
-    enum Instructions instructions[5] = {
+    enum Instructions instructions[100] = {
         PUSH,
-        45,
+        11,
         PUSH,
-        24,
+        2,
+        MUL,
+        PUSH,
+        5,
+        PUSH,
+        100,
+        DIV,
+        SUM,
+        PUSH,
+        10,
+        MUL,
+        PUSH,
+        100,
+        MUL,
+        PUSH,
+        69,
         SUM
     };
-
-    for (size_t i = 0; i < 5; i++)
+    for (size_t i = 0; i < 100; i++)
         switch (i[instructions])
         {
         case PUSH:
             s_push(stack, (++i)[instructions]);
             break;
         case SUM:
-            short val1 = s_pop(stack);
-            short val2 = s_pop(stack);
-            s_push(stack, val1 + val2);
+            s_do_bin_op(stack, +);
+            break;
+        case SUB:
+            s_do_bin_op(stack, -);
+            break;
+        case MUL:
+            s_do_bin_op(stack, *);
+            break;
+        case DIV:
+            s_do_bin_op(stack, /);
             break;
         default:
             break;

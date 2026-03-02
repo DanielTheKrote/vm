@@ -3,6 +3,7 @@
 #include <string.h>
 #include "stack.h"
 
+
 stack_t* create_new_stack()
 {
     stack_t* stack;
@@ -20,7 +21,7 @@ stack_t* create_new_stack()
     return stack;
 }
 
-void s_push(stack_t* stack, short instruction)
+void s_push(stack_t* stack, int instruction)
 {
     if ((++stack->sp) > MAX_STACK_CAPACITY)
     {
@@ -30,7 +31,7 @@ void s_push(stack_t* stack, short instruction)
     stack->stack[stack->sp] = instruction;
 }
 
-short s_pop(stack_t* stack)
+int s_pop(stack_t* stack)
 {
     int value = stack->stack[stack->sp];
     if (stack->sp - 1 < -1)
