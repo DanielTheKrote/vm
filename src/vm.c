@@ -85,15 +85,16 @@ void vm_eval_instructions(vm_t* vm)
             s_push(stack, _rb);
             break;
         case TUCK:
-            int _ra = s_pop(stack);
-            int _rb = s_pop(stack);
-            int _rc = s_pop(stack);
-            s_push(stack, _rb);
-            s_push(stack, _ra);
-            s_push(stack, _rc);
+            int _ta = s_pop(stack);
+            int _tb = s_pop(stack);
+            int _tc = s_pop(stack);
+            s_push(stack, _tb);
+            s_push(stack, _ta);
+            s_push(stack, _tc);
             break;
         case JMP:
-            break;
+            vm->pc = s_pop(vm->stack);
+            continue;
         case PRINT_TOP:
             fprintf(stdout, "%d\n", stack->stack[stack->sp]);
             break;
