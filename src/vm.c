@@ -65,6 +65,11 @@ void vm_eval_instructions(vm_t* vm)
         case GT:
             s_do_comp_op(stack, >);
             break;
+        case DUP:
+            int a = s_pop(stack);
+            s_push(stack, a);
+            s_push(stack, a);
+            break;
         case JMP:
             int jmp_location = vm->instructions[++vm->pc];
             if (jmp_location < 0 ||  jmp_location > VM_MAX_INSTRUCTION_COUNT)

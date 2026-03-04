@@ -3,7 +3,7 @@
 #endif
 
 enum Instructions {
-    PUSH = 0b0001,
+    PUSH,
     POP,
 
     SUM,
@@ -16,6 +16,8 @@ enum Instructions {
     EQ,
     GE,
     GT,
+
+    DUP,
 
     JMP,
     PRINT_TOP
