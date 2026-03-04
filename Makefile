@@ -4,7 +4,7 @@ OBJDIR=objs
 INCLUDEDIR=include
 EXE=vm
 
-CFLAGS=-Wall -Werror -std=c11 -I$(INCLUDEDIR) -MMD -MP
+CFLAGS=-Wall -Werror -std=c11 -I$(INCLUDEDIR) -MMD -MP -g
 LDFLAGS=
 
 SOURCES=$(wildcard $(SRCDIR)/*.c)

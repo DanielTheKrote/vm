@@ -1,6 +1,5 @@
 #ifndef _INSTRUCTIONSH
 #define _INSTRUCTIONSH
-#endif
 
 enum Instructions {
     PUSH,
@@ -29,3 +28,6 @@ enum Instructions {
 
     PRINT_TOP
 };
+
+
+#endif

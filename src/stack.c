@@ -35,6 +35,8 @@ void s_push(stack_t* stack, int instruction)
 
 int s_pop(stack_t* stack)
 {
+
+    
     if ((stack->sp - 1) < -1)
     {
         fprintf(stderr, "Trying to pop with a invalid while stack_pointer is invalid! sp: %d", stack->sp);
