@@ -26,7 +26,7 @@ enum Instructions {
     JMP,
     CJMP,
 
-    PRINT_TOP
+    PRINT_TOP,
 };
 
 

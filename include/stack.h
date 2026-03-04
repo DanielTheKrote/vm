@@ -5,7 +5,7 @@
 
 #define s_try_do_bin_op(stack, operator)        \
     {                                           \
-        if (stack->sp < 2) {                    \
+        if (stack->sp < 1) {                    \
             _DIE(stderr, "Could not perform operation [" #operator "]: not enough items in the stack! expected '2', found: %d", stack->sp+1); \
         }                                       \
         int _A = s_pop(stack);                  \

@@ -53,6 +53,7 @@ void vm_eval_instructions(vm_t* vm)
             if (stack->sp < 2)
             s_try_do_bin_op(stack, +);
             break;
+
         case SUB:
             s_try_do_bin_op(stack, -);
             break;
@@ -78,32 +79,38 @@ void vm_eval_instructions(vm_t* vm)
             s_try_do_bin_op(stack, >);
             break;
         case DUP:
-            if (stack->sp < 0)
+            if (stack->sp < 0) {
                 _DIE(
+                        stderr,
                         "Error: Could not perform 'DUP', not enough items in the stack, expected '1', found: '%d'",
                         stack->sp+1
                     );
+            }
             int _dn = s_pop(stack);
             s_push(stack, _dn);
             s_push(stack, _dn);
             break;
         case SWAP:
-            if (stack->sp  < 1)
+            if (stack->sp  < 1) {
                 _DIE(
+                        stderr,
                         "Error: Could not perform 'SWAP', not enough items in the stack, expected '2', found: '%d'",
                         stack->sp+1
                     );
+            }
             int _sa = s_pop(stack);
             int _sb = s_pop(stack);
             s_push(stack, _sa);
             s_push(stack, _sb);
             break;
         case ROT:
-            if (stack->sp < 2)
+            if (stack->sp < 2) {
                 _DIE(
+                        stderr,
                         "Error: Could not perform 'ROT', not enough items in the stack, expected '3', found: '%d'",
                         stack->sp+1
                     );
+            }
             int _ra = s_pop(stack);
             int _rb = s_pop(stack);
             int _rc = s_pop(stack);
@@ -112,11 +119,13 @@ void vm_eval_instructions(vm_t* vm)
             s_push(stack, _rb);
             break;
         case TUCK:
-            if (stack->sp < 2)
+            if (stack->sp < 2) {
                 _DIE(
+                        stderr,
                         "Error: Could not perform 'TUCK', not enough items in the stack, expected '3', found: '%d'",
                         stack->sp+1
                     );
+            }
             int _ta = s_pop(stack);
             int _tb = s_pop(stack);
             int _tc = s_pop(stack);
@@ -125,23 +134,29 @@ void vm_eval_instructions(vm_t* vm)
             s_push(stack, _tc);
             break;
         case JMP:
-            if (stack->sp < 0)
+            if (stack->sp < 0) {
                 _DIE(
+                        stderr,
                         "Error: Could not perform 'JMP', not enough items in the stack, expected '1', found: '%d'",
                         stack->sp+1
                     );
+            }
             vm->pc = s_pop(vm->stack);
             continue;
         case CJMP:
-            if (stack->sp < 1)
+            if (stack->sp < 1) {
                 _DIE(
+                        stderr,
                         "Error: Could not perform 'CJMP', not enough items in the stack, expected '2', found: '%d'",
                         stack->sp+1
                     );
+            }
             int destination = s_pop(stack);
             int _cja = s_pop(stack);
             if  (_cja != 0) 
                 vm->pc = destination;
+            else 
+                break;
             continue;
         case PRINT_TOP:
             fprintf(stdout, "%d\n", stack->stack[stack->sp]);
@@ -151,4 +166,5 @@ void vm_eval_instructions(vm_t* vm)
         }
         vm->pc++;
     }
+    
 }

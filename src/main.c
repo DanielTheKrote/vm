@@ -8,13 +8,31 @@ int main(int argc, char** argv)
 {
     vm_t* vm = create_new_vm();
 
-    enum Instructions instructions[3] = {
+
+    enum Instructions instructions[13] = {
         PUSH,
         1,
-        SUM
-    };
+        PUSH,
+        1,
 
-    vm_load_instructions(instructions, 3, vm);
+        SUM,
+
+        DUP,
+
+        PUSH,
+        100,
+
+        LT,
+
+        PUSH,
+        2,
+
+        CJMP,
+        
+        PRINT_TOP
+    };
+   
+    vm_load_instructions(instructions, 13, vm);
     vm_eval_instructions(vm);
     return 0;
 }
