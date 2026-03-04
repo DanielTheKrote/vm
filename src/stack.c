@@ -7,7 +7,7 @@
 stack_t* create_new_stack()
 {
     stack_t* stack;
-    if ((stack = malloc(sizeof(*stack))) == NULL)
+    if ((stack = malloc(sizeof(stack_t))) == NULL)
     {
         fprintf(
             stderr,
@@ -24,12 +24,14 @@ stack_t* create_new_stack()
 void s_push(stack_t* stack, int instruction)
 {
     if ((++stack->sp) > MAX_STACK_CAPACITY)
+
     {
         fprintf(stderr, "stack pointer is bigger than MAX_STACK_CAPACITY, sp: %d", stack->sp);
         exit(EXIT_FAILURE);
     }
     stack->stack[stack->sp] = instruction;
 }
+
 
 int s_pop(stack_t* stack)
 {
