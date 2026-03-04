@@ -95,6 +95,12 @@ void vm_eval_instructions(vm_t* vm)
         case JMP:
             vm->pc = s_pop(vm->stack);
             continue;
+        case CJMP:
+            int _cja = s_pop(stack);
+            int destination = s_pop(stack);
+            if  (_cja != 0) 
+                vm->pc = destination;
+            continue;
         case PRINT_TOP:
             fprintf(stdout, "%d\n", stack->stack[stack->sp]);
             break;

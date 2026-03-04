@@ -25,5 +25,7 @@ enum Instructions {
     TUCK,
 
     JMP,
+    CJMP,
+
     PRINT_TOP
 };
