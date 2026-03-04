@@ -11,10 +11,8 @@ int main(int argc, char** argv)
     vm->instructions[1] = 2;
     vm->instructions[2] = PUSH;
     vm->instructions[3] = 2;
-    vm->instructions[4] = MUL;
+    vm->instructions[4] = SUB;
     vm->instructions[5] = PRINT_TOP;
-    vm->instructions[6] = JMP;
-    vm->instructions[7] = 0x01;
 
     vm_eval_instructions(vm);
     return 0;
