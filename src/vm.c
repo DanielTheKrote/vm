@@ -50,8 +50,20 @@ void vm_eval_instructions(vm_t* vm)
         case DIV:
             s_do_bin_op(stack, /);
             break;
-        case PRINT_TOP:
-            fprintf(stdout, "%d\n", stack->stack[stack->sp]);
+        case LT:
+            s_do_comp_op(stack, <);
+            break;
+        case LE:
+            s_do_comp_op(stack, <=);
+            break;
+        case EQ:
+            s_do_comp_op(stack, ==);
+            break;
+        case GE:
+            s_do_comp_op(stack, >=);
+            break;
+        case GT:
+            s_do_comp_op(stack, >);
             break;
         case JMP:
             int jmp_location = vm->instructions[++vm->pc];
@@ -61,6 +73,9 @@ void vm_eval_instructions(vm_t* vm)
                 exit(EXIT_FAILURE);
             }
             vm->pc = jmp_location;
+            break;
+        case PRINT_TOP:
+            fprintf(stdout, "%d\n", stack->stack[stack->sp]);
             break;
         default:
             break;

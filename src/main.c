@@ -10,8 +10,8 @@ int main(int argc, char** argv)
     vm->instructions[0] = PUSH;
     vm->instructions[1] = 2;
     vm->instructions[2] = PUSH;
-    vm->instructions[3] = 2;
-    vm->instructions[4] = SUB;
+    vm->instructions[3] = 10;
+    vm->instructions[4] = LT;
     vm->instructions[5] = PRINT_TOP;
 
     vm_eval_instructions(vm);

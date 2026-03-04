@@ -2,10 +2,22 @@
 #define _STACKH
 
 #define MAX_STACK_CAPACITY (32 * 1024) // 32KB
-#define s_do_bin_op(stack, operator) {          \
+
+#define s_do_bin_op(stack, operator)            \
+    {                                           \
         int _A = s_pop(stack);                  \
         int _B = s_pop(stack);                  \
-        s_push(stack, _B operator _A); }        \
+        s_push(stack, _B operator _A);          \
+    }                                           \
+
+
+#define s_do_comp_op(stack, operator)           \
+    {                                           \
+        int _A = s_pop(stack);                  \
+        int _B = s_pop(stack);                  \
+        s_push(stack, _A operator _B ? 1 : 0);  \
+    }                                           \
+
 
 
 typedef struct {
