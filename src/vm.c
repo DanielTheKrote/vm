@@ -66,9 +66,15 @@ void vm_eval_instructions(vm_t* vm)
             s_do_comp_op(stack, >);
             break;
         case DUP:
-            int a = s_pop(stack);
-            s_push(stack, a);
-            s_push(stack, a);
+            int _dn = s_pop(stack);
+            s_push(stack, _dn);
+            s_push(stack, _dn);
+            break;
+        case SWAP:
+            int _sa = s_pop(stack);
+            int _sb = s_pop(stack);
+            s_push(stack, _sa);
+            s_push(stack, _sb);
             break;
         case JMP:
             int jmp_location = vm->instructions[++vm->pc];

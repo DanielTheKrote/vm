@@ -19,6 +19,8 @@ enum Instructions {
 
     DUP,
 
+    SWAP,
+
     JMP,
     PRINT_TOP
 };
