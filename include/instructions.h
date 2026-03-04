@@ -21,6 +21,9 @@ enum Instructions {
 
     SWAP,
 
+    ROT,
+    TUCK,
+
     JMP,
     PRINT_TOP
 };

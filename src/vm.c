@@ -76,14 +76,23 @@ void vm_eval_instructions(vm_t* vm)
             s_push(stack, _sa);
             s_push(stack, _sb);
             break;
+        case ROT:
+            int _ra = s_pop(stack);
+            int _rb = s_pop(stack);
+            int _rc = s_pop(stack);
+            s_push(stack, _ra);
+            s_push(stack, _rc);
+            s_push(stack, _rb);
+            break;
+        case TUCK:
+            int _ra = s_pop(stack);
+            int _rb = s_pop(stack);
+            int _rc = s_pop(stack);
+            s_push(stack, _rb);
+            s_push(stack, _ra);
+            s_push(stack, _rc);
+            break;
         case JMP:
-            int jmp_location = vm->instructions[++vm->pc];
-            if (jmp_location < 0 ||  jmp_location > VM_MAX_INSTRUCTION_COUNT)
-            {
-                fprintf(stderr, "Error on program counter\n");
-                exit(EXIT_FAILURE);
-            }
-            vm->pc = jmp_location;
             break;
         case PRINT_TOP:
             fprintf(stdout, "%d\n", stack->stack[stack->sp]);

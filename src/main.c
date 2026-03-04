@@ -11,8 +11,11 @@ int main(int argc, char** argv)
     vm->instructions[1] = 2;
     vm->instructions[2] = PUSH;
     vm->instructions[3] = 4;
-    vm->instructions[4] = SWAP;
-    vm->instructions[5] = PRINT_TOP;
+    vm->instructions[4] = PUSH;
+    vm->instructions[5] = 10;
+    vm->instructions[6] = ROT;
+    vm->instructions[7] = PRINT_TOP;
+    vm->instructions[8] = POP;
 
     vm_eval_instructions(vm);
     return 0;
