@@ -45,12 +45,24 @@ void vm_eval_instructions(vm_t* vm)
             break;
         case MUL:
             s_do_bin_op(stack, *);
+
             break;
         case DIV:
             s_do_bin_op(stack, /);
             break;
         case PRINT_TOP:
-            fprintf(stdout, "%d", stack->stack[stack->sp]);
+            fprintf(stdout, "%d\n", stack->stack[stack->sp]);
+            break;
+        case JMP:
+            int jmp_location = vm->instructions[++vm->pc];
+            if (jmp_location < 0 ||  jmp_location > VM_MAX_INSTRUCTION_COUNT)
+            {
+                fprintf(stderr, "Error on program counter\n");
+                exit(EXIT_FAILURE);
+            }
+            vm->pc = jmp_location;
+            break;
+        default:
             break;
         }
         vm->pc++;

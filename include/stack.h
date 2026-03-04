@@ -6,7 +6,7 @@
 
 typedef struct {
     int stack[MAX_STACK_CAPACITY];
-    short sp;
+    int sp;
 } stack_t;
 
 

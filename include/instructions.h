@@ -9,5 +9,6 @@ enum Instructions {
     SUB,
     MUL,
     DIV,
-    PRINT_TOP,
+    JMP,
+    PRINT_TOP
 };

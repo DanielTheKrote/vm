@@ -23,8 +23,8 @@ stack_t* create_new_stack()
 
 void s_push(stack_t* stack, int instruction)
 {
-    if ((++stack->sp) > MAX_STACK_CAPACITY)
-
+    stack->sp++;
+    if  (stack->sp > MAX_STACK_CAPACITY)
     {
         fprintf(stderr, "stack pointer is bigger than MAX_STACK_CAPACITY, sp: %d", stack->sp);
         exit(EXIT_FAILURE);
@@ -35,12 +35,14 @@ void s_push(stack_t* stack, int instruction)
 
 int s_pop(stack_t* stack)
 {
-    int value = stack->stack[stack->sp];
-    if (stack->sp - 1 < -1)
+    if ((stack->sp - 1) < -1)
     {
-        fprintf(stderr, "stack pointer less than -1, sp: %d", stack->sp);
+        fprintf(stderr, "Trying to pop with a invalid while stack_pointer is invalid! sp: %d", stack->sp);
         exit(EXIT_FAILURE);
     }
+
+    int value = stack->stack[stack->sp];
     stack->stack[(stack->sp)--] = 0;
     return value;
 }
+
