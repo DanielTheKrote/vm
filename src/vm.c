@@ -50,10 +50,8 @@ void vm_eval_instructions(vm_t* vm)
             s_pop(stack);
             break;
         case SUM:
-            if (stack->sp < 2)
             s_try_do_bin_op(stack, +);
             break;
-
         case SUB:
             s_try_do_bin_op(stack, -);
             break;
@@ -166,5 +164,4 @@ void vm_eval_instructions(vm_t* vm)
         }
         vm->pc++;
     }
-    
 }
